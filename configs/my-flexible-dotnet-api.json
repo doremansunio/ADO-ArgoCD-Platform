@@ -1,0 +1,74 @@
+{
+  "appName": "MyFlexibleDotnetApi",
+  "repoName": "my-flexible-dotnet-api-repo",
+  "repoUrl": "https://dev.azure.com/YourOrg/YourProject/_git/my-flexible-dotnet-api-repo",
+  "solutionPath": "src/MyFlexibleDotnetApi/MyFlexibleDotnetApi.sln",
+  "testProjectPath": "tests/MyFlexibleDotnetApi.Tests/MyFlexibleDotnetApi.Tests.csproj",
+  "techStack": "dotnet",
+  "buildTool": "DotNetCLI",
+  "azureSubscriptionServiceConnection": "YourAzureServiceConnection",
+  "agentPoolName": "Azure Pipelines",
+  "containerRegistryServiceConnection": "YourAcrServiceConnection",
+  "enableCI": true,
+  "enableCD": true,
+
+  "environments": {
+    "dev": {
+      "name": "Development",
+      "appUrlForTests": "http://dev.myflexibledotnetapi.com",
+      "deploymentOptions": [
+        {
+          "type": "azureWebApp",
+          "enabled": true,
+          "appServiceName": "myflexibledotnetapi-dev-webapp",
+          "resourceGroupName": "rg-myflexibledotnetapi-dev"
+        },
+        {
+          "type": "onPremiseFCI",
+          "enabled": false,
+          "appServerName": "dev-win-fci.yourdomain.com",
+          "winRmServiceConnection": "YourWinRMServiceConnection",
+          "remotePath": "C:\\inetpub\\wwwroot\\MyFlexibleDotnetApi-Dev"
+        }
+      ]
+    },
+    "qa": {
+      "name": "QA",
+      "appUrlForTests": "http://qa.myflexibledotnetapi.com",
+      "deploymentOptions": [
+        {
+          "type": "azureWebApp",
+          "enabled": true,
+          "appServiceName": "myflexibledotnetapi-qa-webapp",
+          "resourceGroupName": "rg-myflexibledotnetapi-qa"
+        },
+        {
+          "type": "onPremiseFCI",
+          "enabled": false,
+          "appServerName": "qa-win-fci.yourdomain.com",
+          "winRmServiceConnection": "YourWinRMServiceConnection",
+          "remotePath": "C:\\inetpub\\wwwroot\\MyFlexibleDotnetApi-QA"
+        }
+      ]
+    },
+    "prod": {
+      "name": "Production",
+      "appUrlForTests": "http://prod.myflexibledotnetapi.com",
+      "deploymentOptions": [
+        {
+          "type": "azureWebApp",
+          "enabled": false,
+          "appServiceName": "myflexibledotnetapi-prod-webapp",
+          "resourceGroupName": "rg-myflexibledotnetapi-prod"
+        },
+        {
+          "type": "onPremiseFCI",
+          "enabled": true,
+          "appServerName": "prod-win-fci.yourdomain.com",
+          "winRmServiceConnection": "YourWinRMServiceConnection",
+          "remotePath": "C:\\inetpub\\wwwroot\\MyFlexibleDotnetApi-Prod"
+        }
+      ]
+    }
+  }
+}
